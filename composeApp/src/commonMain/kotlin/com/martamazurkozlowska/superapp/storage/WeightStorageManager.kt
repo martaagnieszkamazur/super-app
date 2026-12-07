@@ -12,7 +12,7 @@ import kotlinx.coroutines.runBlocking
 class WeightStorageManager(
     private val dataStore: DataStore<Preferences>,
 ) {
-    fun getWeight(): Flow<Float> = dataStore.data.map { it[key] ?: 0.0f }
+    fun getWeight(): Flow<Float> = dataStore.data.map { it[key] ?: 60.0f }
 
     suspend fun setWeight(weight: Float) {
         runBlocking {

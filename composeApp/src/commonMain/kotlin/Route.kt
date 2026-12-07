@@ -63,12 +63,22 @@ object Route {
     sealed interface AlbumNav : NavKey {
 
         @Serializable
-        object AlbumList: AlbumNav
+        object AlbumList : AlbumNav
 
         @Serializable
         data class PhotoList(
             val albumId: Long,
         ) : AlbumNav
+    }
+
+    @Serializable
+    sealed interface TestNav : NavKey {
+
+        @Serializable
+        object Test : TestNav
+
+        @Serializable
+        object MultiChoice : TestNav
     }
 
     val config = SavedStateConfiguration {
@@ -91,6 +101,9 @@ object Route {
                 subclass(NutriPulseNav.Profile::class, NutriPulseNav.Profile.serializer())
                 subclass(AlbumNav.AlbumList::class, AlbumNav.AlbumList.serializer())
                 subclass(AlbumNav.PhotoList::class, AlbumNav.PhotoList.serializer())
+                subclass(TestNav::class, TestNav.serializer())
+                subclass(TestNav.Test::class, TestNav.Test.serializer())
+                subclass(TestNav.MultiChoice::class, TestNav.MultiChoice.serializer())
             }
         }
     }

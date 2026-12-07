@@ -11,7 +11,7 @@ import kotlinx.coroutines.runBlocking
 class HeightStorageManager(
     private val dataStore: DataStore<Preferences>,
 ) {
-    fun getHeight(): Flow<Int> = dataStore.data.map { it[key] ?: 0 }
+    fun getHeight(): Flow<Int> = dataStore.data.map { it[key] ?: 170 }
 
     suspend fun setHeight(height: Int) {
         runBlocking {

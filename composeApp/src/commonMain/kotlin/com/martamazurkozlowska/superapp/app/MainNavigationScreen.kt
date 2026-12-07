@@ -12,10 +12,11 @@ import com.martamazurkozlowska.superapp.app.main.MainScreen
 import com.martamazurkozlowska.superapp.app.nutripulse.navigation.NutriPulseNavigationScreen
 import com.martamazurkozlowska.superapp.app.stepscounter.navigation.StepsNavigationScreen
 import com.martamazurkozlowska.superapp.app.test.TestScreen
+import com.martamazurkozlowska.superapp.app.test.navigation.TestNavigationScreen
 
 @Composable
 fun MainNavigationScreen() {
-    val backStack = rememberNavBackStack(Route.config, Route.Main)
+    val backStack = rememberNavBackStack(Route.config, Route.StepsCounter)
 
     NavDisplay(
         backStack = backStack,
@@ -50,7 +51,7 @@ fun MainNavigationScreen() {
             }
 
             entry<Route.Test> {
-                TestScreen()
+                TestNavigationScreen()
             }
 
             entry<Route.Albums> {

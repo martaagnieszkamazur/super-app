@@ -13,7 +13,7 @@ class PersonalGoalStorageManager(
     private val dataStore: DataStore<Preferences>,
 ) {
 
-    fun getPersonalGoalInKilos(): Flow<Float> = dataStore.data.map { it[key] ?: 0.0f }
+    fun getPersonalGoalInKilos(): Flow<Float> = dataStore.data.map { it[key] ?: 5.0f }
 
     suspend fun setPersonalGoalInKilos(goal: Float) {
         runBlocking {

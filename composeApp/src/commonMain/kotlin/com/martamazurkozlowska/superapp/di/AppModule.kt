@@ -17,6 +17,7 @@ import com.martamazurkozlowska.superapp.app.stepscounter.journal.JournalViewMode
 import com.martamazurkozlowska.superapp.app.stepscounter.navigation.NavigationViewModel
 import com.martamazurkozlowska.superapp.app.stepscounter.profile.ProfileViewModel
 import com.martamazurkozlowska.superapp.app.test.TestViewModel
+import com.martamazurkozlowska.superapp.app.test.multichoice.MultiChoiceViewModel
 import org.koin.core.module.dsl.factoryOf
 import org.koin.core.module.dsl.viewModel
 import org.koin.core.module.dsl.viewModelOf
@@ -38,6 +39,7 @@ val appModule = module {
     viewModelOf(::IngredientsLibraryViewModel)
     viewModelOf(::AlbumListViewModel)
     viewModelOf(::PhotoListViewModel)
+    viewModelOf(::MultiChoiceViewModel)
 
     factoryOf(::StepsConverterResolver)
     factoryOf(::CaloriesResolver)
